@@ -26,6 +26,7 @@ http.createServer(async(req,res)=>{
 try{
 const url=new URL(req.url,'http://127.0.0.1');
 if(req.method==='GET'&&url.pathname==='/'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});return res.end(html);}
+if(req.method==='GET'&&['/app.js','/styles.css'].includes(url.pathname)){const file=url.pathname==='/app.js'?'app.js':'styles.css';res.writeHead(200,{'Content-Type':file.endsWith('.js')?'text/javascript; charset=utf-8':'text/css; charset=utf-8','Cache-Control':'no-store'});return res.end(readFileSync(new URL('./'+file,import.meta.url)));}
 if(req.method==='GET'&&url.pathname==='/api/examples'){return json(res,200,examples);}
 if(req.method==='POST'&&url.pathname==='/api/login'){
 const b=await body(req);const username=String(b.username??'').slice(0,100),password=String(b.password??'').slice(0,200);
