@@ -1,24 +1,19 @@
-# SQL Injection Lab
+# SQLite Security Lab
 
-Magyar nyelvű, önálló tantermi szimuláció. A régi SQLInjection példa változatlan.
+Node.js 22.13+ szükséges. Külső függőség nincs.
 
-## Indítás
+```sh
+npm start
+```
 
-Nyisd meg az `index.html` fájlt a böngészőben. Nem szükséges Node.js, adatbázis, npm vagy internetkapcsolat.
+http://127.0.0.1:3000 — gyakorló fiók: diak / demo123.
 
-## Órai bemutató
+## Fájlok
+- app.html: felület
+- app.js: kliensoldali események és oktatási modellek
+- styles.css: megjelenés
+- server.mjs: HTTP szerver, SQLite, paraméterezett lekérdezések
+- index.html: korábbi önálló szimuláció
 
-1. Normál keresés: Monitor. Mindkét modell egy találatot mutat.
-2. Aposztróf a névben: O'Reilly könyv. A sérülékeny modell szintaktikai hibát szemléltet, a paraméterezett modell megtalálja a könyvet.
-3. Feltételmódosulás: a rögzített szimuláció bemutatja, hogy egy megváltozott feltétel több rekordot eredményezhet, miközben a paraméterezett keresés nem ad találatot.
-4. Nem létező név a normál módban: mindkét modell nulla találatot ad.
-
-## Fontos különbség
-
-Ez szimuláció, nem SQL-motor. A hibák és a harmadik forgatókönyv eredménye előre meghatározott pedagógiai modellek, nem valódi adatbázis-végrehajtások. Minden adat fiktív. A felület nem továbbítja a bemeneteket.
-
-## Védekezés
-
-Paraméterezett lekérdezések, minimális jogosultságok, megfelelő hibakezelés, engedélyezési listák a dinamikus azonosítóknál, regressziós tesztek.
-
-[OWASP SQL Injection Prevention](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html)
+## Bemutató
+A jobb oldali gombok kitöltik az űrlapot és elindítják a kísérletet. Az összehasonlító panel külön jelzi a rögzített sérülékenységi modell és a valódi SQLite-hitelesítés eredményét. A virtuális munkamenet nem jelent szerveroldali belépést. A hiba gomb valódi SQLite-hibát mutat egy előre rögzített lekérdezésből. A termékkatalógus valódi belépés után kereshető. Az adatbázis újraindításkor visszaáll. Csak helyi oktatási használatra.
